@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "autoswitch",
+  "version": "1.0.0",
+  "name": "Auto Switch",
+  "description": "Bakınca kılıç, bakmayınca fişek otomatik alır. /deneme ve /deneyelim ile açıp kapatılır.",
+  "authors": ["Grok"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.autoswitch.AutoSwitchClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "fabric-api": "*",
+    "minecraft": "1.20.1"
+  }
+}

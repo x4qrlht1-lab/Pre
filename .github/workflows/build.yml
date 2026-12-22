@@ -25,6 +25,16 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
 
+      - name: Make gradlew executable (if exists)
+        run: |
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+          else
+            echo "gradlew not found, generating wrapper..."
+            gradle wrapper --gradle-version 8.3
+            chmod +x ./gradlew
+          fi
+
       - name: Build with Gradle
         run: ./gradlew build --no-daemon
 

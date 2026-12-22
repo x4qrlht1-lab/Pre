@@ -20,23 +20,19 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: gradle
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.3'
 
-      - name: Make gradlew executable (if exists)
+      - name: Generate Gradle Wrapper
         run: |
-          if [ -f "./gradlew" ]; then
-            chmod +x ./gradlew
-          else
-            echo "gradlew not found, generating wrapper..."
-            gradle wrapper --gradle-version 8.3
-            chmod +x ./gradlew
-          fi
+          gradle wrapper --gradle-version 8.3
+          chmod +x ./gradlew
 
       - name: Build with Gradle
-        run: ./gradlew build --no-daemon
+        run: ./gradlew build --no-daemon --stacktrace
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
